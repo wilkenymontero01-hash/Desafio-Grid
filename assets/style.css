@@ -1,0 +1,96 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+
+}
+body{
+    background-color: #FBEFEF;
+}
+.grid-container {
+  display: grid;
+  grid-template-areas: 
+  "nav nav"
+  "sidebar productos"
+  "footer footer";
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: 70px 1fr 50px ;
+  min-height: 100vh;
+}
+.navbar{
+grid-area: nav;
+background-color: #FF88BA;
+color: black;
+display: flex;
+justify-content: center;
+align-items: center;
+
+}
+.sidebar{
+  grid-area: sidebar;
+  background-color : #FBEFEF ;
+  color: black;
+  padding: 20px;
+}
+.categoria{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+
+}
+.categoria span{
+  color: black;
+}
+.productos{
+  grid-area: productos;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card{
+ border: 1px solid #FF88BA;
+ background-color: white;
+ padding: 15px;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ 
+}
+
+.card img{
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  background-color: #FBEFEF;
+  padding: 10px;
+  
+}
+.card h3{
+  margin-top: 10px;
+}
+.card p{
+  margin-top: 10px;
+}
+.card button{
+  width: 100%;
+  padding: 10px;
+  background-color: #FF88BA;
+  color: black;
+  border: none;
+  padding: 10px;
+}
+.footer{
+grid-area: footer;
+background-color:#FF88BA;
+color: black;
+text-align: center;
+padding: 15px;
+}
+    
+   
+   
+
