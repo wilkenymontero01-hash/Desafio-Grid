@@ -1,63 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grid</title>
-    <link rel="stylesheet" href="assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keny Store | Desafío CSS Grid</title>
+  <meta name="description" content="Tienda de bolsos maquetada con CSS Grid (grid-template-areas, auto-fill, spans): filtros, orden, favoritos, vista rápida y un inspector de grid en vivo.">
+  <meta name="theme-color" content="#ff88ba">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <div class="grid-container" id="tienda">
 
-<div class="grid-container">
-    
-   <nav class="navbar">
-    <h1>Keny store</h1>
-   </nav>
+    <nav class="navbar" aria-label="Principal">
+      <a class="marca" href="./"><span>Keny</span> store</a>
+      <div class="nav-r">
+        <button id="verGrid" class="chip-btn" type="button" aria-pressed="false" title="Muestra las áreas y columnas del grid">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z"/></svg><span>Inspector de grid</span>
+        </button>
+        <button id="abrirCarro" class="icon-btn" type="button" aria-label="Abrir mi bolsa">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+          <span id="carroN" class="badge" hidden>0</span>
+        </button>
+      </div>
+    </nav>
 
-   <aside class="sidebar">
-   <h3>Categorías</h3>
+    <aside class="sidebar" aria-label="Filtros">
+      <h3>Categorías</h3>
+      <div class="categorias" id="categorias"></div>
 
-   <div class="categoria">
-   <p>Bolsos</p>
-   <span>(4)</span>
-   </div>
-</aside>
+      <h3>Precio máximo <output id="precioOut">$50</output></h3>
+      <input id="precio" class="rango" type="range" min="10" max="50" step="1" value="50" aria-label="Precio máximo">
 
-<main class="productos">
+      <label class="solo-fav"><input id="soloFav" type="checkbox"> <span>Solo mis favoritos ♥</span></label>
+      <button id="limpiar" class="link" type="button">Limpiar filtros</button>
 
-    <div class="card">
-  <img src="assets/img/cartera1.png" alt="" >
-  <h4>Ameli</h4>
-  <p>20.00</p>
-  <button>Comprar</button>
+      <div class="inspector" id="inspector" hidden>
+        <h3>Así está armado</h3>
+        <pre id="codigoGrid" aria-label="Valores de CSS Grid en uso"></pre>
+      </div>
+    </aside>
+
+    <main class="productos" id="productos">
+      <header class="barra">
+        <div>
+          <h1>Bolsos</h1>
+          <p id="conteo" class="sub" role="status" aria-live="polite">—</p>
+        </div>
+        <div class="herr">
+          <input id="buscar" type="search" placeholder="Buscar bolso…" aria-label="Buscar bolso">
+          <select id="orden" aria-label="Ordenar">
+            <option value="destacados">Destacados</option>
+            <option value="menor">Precio: menor a mayor</option>
+            <option value="mayor">Precio: mayor a menor</option>
+            <option value="nombre">Nombre A–Z</option>
+          </select>
+          <div class="vista" role="group" aria-label="Tipo de vista">
+            <button type="button" data-v="grid" class="on" aria-label="Vista en cuadrícula" title="Cuadrícula">▦</button>
+            <button type="button" data-v="lista" aria-label="Vista en lista" title="Lista">☰</button>
+          </div>
+        </div>
+      </header>
+      <div id="lista" class="lista"></div>
+      <div id="vacio" class="vacio" hidden><b>Sin resultados</b><p>Prueba con otros filtros o borra la búsqueda.</p></div>
+    </main>
+
+    <footer class="footer">
+      <p>@Keny Store · Diseñado por <a href="https://github.com/wilkenymontero01-hash" target="_blank" rel="noopener">Wilkeny Montero</a></p>
+      <p class="peq">Desafío de CSS Grid. Productos y precios de demostración.</p>
+    </footer>
+  </div>
+
+  <!-- Vista rápida -->
+  <dialog id="rapida" class="modal" aria-labelledby="rq-nombre">
+    <button class="cerrar" type="button" aria-label="Cerrar">✕</button>
+    <div class="rq">
+      <div class="rq-img"><img id="rq-img" alt="" width="600" height="600"></div>
+      <div class="rq-info">
+        <p id="rq-cat" class="eyebrow"></p>
+        <h2 id="rq-nombre"></h2>
+        <p id="rq-desc" class="sub"></p>
+        <p id="rq-precio" class="precio"></p>
+        <div class="rq-acc"><button id="rq-add" class="btn" type="button">Agregar a la bolsa</button><button id="rq-fav" class="btn-sec" type="button">♡ Favorito</button></div>
+      </div>
     </div>
+  </dialog>
 
-    <div class="card">
-     <img src="assets/img/cartera4.png" alt="" >
-     <h4>Siena Leather</h4>
-     <p>24.990</p>
-     <button>Comprar</button>
-    </div>
+  <!-- Bolsa -->
+  <dialog id="carro" class="modal lado" aria-labelledby="t-carro">
+    <button class="cerrar" type="button" aria-label="Cerrar">✕</button>
+    <h2 id="t-carro">Mi bolsa</h2>
+    <ul id="lineasCarro" class="lineas"></ul>
+    <p id="carroVacio" class="sub">Tu bolsa está vacía.</p>
+    <div class="tot"><span>Total</span><b id="totalCarro">$0.00</b></div>
+    <button id="vaciar" class="link" type="button">Vaciar bolsa</button>
+  </dialog>
 
-    <div class="card">
-      <img src="assets/img/cartera3.png" alt="">
-      <h4>Bossa Nova</h4>
-      <p>30.00</p>
-      <button>Comprar</button>
-    </div>
-
-    <div class="card" >
-  <img src="assets/img/cartera5.png" alt="" >
-  <h4>Milano</h4>
-  <p>25.00</p>
-  <button>Comprar</button>
-    </div>
-</main>
-
- <footer class="footer">
-    <p>@Keny Store</p>
-</footer>
-
-</div>
+  <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>
